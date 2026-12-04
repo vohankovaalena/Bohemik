@@ -238,7 +238,7 @@ def footer(r):
   <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="{r}assets/site.js?v=2026-11-25-2"></script>"""
+<script src="{r}assets/site.js?v=2026-12-04-1"></script>"""
 
 
 def page(r, title, desc, body, script=""):
@@ -250,8 +250,8 @@ def page(r, title, desc, body, script=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="{r}assets/base.css?v=2026-11-25-2">
-<link rel="stylesheet" href="{r}assets/site.css?v=2026-11-25-2">
+<link rel="stylesheet" href="{r}assets/base.css?v=2026-12-04-1">
+<link rel="stylesheet" href="{r}assets/site.css?v=2026-12-04-1">
 </head>
 <body>
 <!-- Vygenerováno skriptem scripts/reference.py, neupravujte ručně, změny dělejte v datech skriptu. -->
@@ -276,7 +276,7 @@ def nahled(ref, r):
 
 
 def dlazdice(ref, r, odkaz):
-    return f"""    <a class="ref ref--card" href="{odkaz}" data-c="{ref['druh']}">
+    return f"""    <a class="ref ref--card" href="{odkaz}">
       {nahled(ref, r)}
       <h3>{e(ref['nazev'])}</h3>
       <span class="ref__when">{roky(ref['obdobi'])}</span>
@@ -292,7 +292,7 @@ def prehled():
   <div>
     <span class="eyebrow">Reference</span>
     <h1 class="h1">Stavíme pro nemocnice, banky <em>i&nbsp;města.</em></h1>
-    <p class="lead">Vše na jednom místě: realizujeme generální dodávky, máme vlastní divizi TZB, zajišťujeme servis VZT.</p>
+    <p class="lead">Vše na jednom místě: realizujeme generální dodávky, máme vlastní divizi TZB, zajišťujeme servis a údržbu na námi realizovaných zakázkách.</p>
   </div>
   <div class="page-head__ilu" aria-hidden="true"><img class="ilu-hop" src="{r}assets/img/ilu/cihly.png" alt=""><img class="ilu-hop" src="{r}assets/img/ilu/trubky.png" alt=""><img class="ilu-hop" src="{r}assets/img/ilu/kabel.png" alt=""></div>
 </div></section>
@@ -300,9 +300,6 @@ def prehled():
 <section class="section" style="padding-top:30px"><div class="wrap">
   <div class="refs__head">
     <h2 class="h2">reference:</h2>
-    <div class="tabs" role="group" aria-label="Filtr referencí">
-      <button aria-pressed="true" data-f="vse">Vše</button><button aria-pressed="false" data-f="vz">Veřejné zakázky</button><button aria-pressed="false" data-f="tzb">TZB</button>
-    </div>
   </div>
   <div class="refs refs--cards">
 {karty}
@@ -314,31 +311,15 @@ def prehled():
   <p>Rádi vám pošleme podrobnosti nebo kontakt na investora.</p>
   <div class="cta__btns"><a class="btn btn--dark" href="{r}kontakt/#poptavka">Zeptejte se nás →</a></div>
 </div></section>"""
-    script = """<script>
-  // Filtr dlaždic podle druhu zakázky
-  (() => {
-    const btns = document.querySelectorAll(".tabs button");
-    const cards = document.querySelectorAll(".refs .ref");
-    const filter = (f) => {
-      btns.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.f === f)));
-      cards.forEach((c) => { c.hidden = f !== "vse" && c.dataset.c !== f; });
-    };
-    btns.forEach((b) => b.addEventListener("click", () => filter(b.dataset.f)));
-    // Odkaz reference/#vz nebo reference/#tzb (karty služeb na hlavní stránce) rovnou nastaví filtr
-    const f = location.hash.slice(1);
-    if (f === "vz" || f === "tzb") filter(f);
-  })();
-</script>
-"""
     html = page(r, "Reference | bohemik.",
                 "Referenční stavby Bohemik od roku 2020: generální dodávky veřejných zakázek a zakázky TZB pro nemocnice, banky a města.",
-                body, script)
+                body)
     (ROOT / "reference" / "index.html").write_text(html, encoding="utf-8")
 
 
 def detail(i, ref):
     r = "../../"
-    druh_stitek, druh_popis = DRUH[ref["druh"]]
+    druh_stitek = DRUH[ref["druh"]][0]
     if ref["fotky"]:
         f = f'{r}assets/img/ref/{ref["fotky"][0]}'
         foto = f"""<div class="detail__photo"><img class="detail__bg" src="{f}" alt=""><img class="detail__fg" src="{f}" alt="{e(ref['nazev'])}"><span class="sticker">{druh_stitek}</span></div>"""
@@ -357,7 +338,7 @@ def detail(i, ref):
         zhotovitel += f'<small>{e(ref["zhotovitel"])}</small>'
     nz = len(ref["zakazky"])
     zakazky = "".join(f"<li>{e(z)}</li>" for z in ref["zakazky"])
-    fakta = [("Investor", e(ref["investor"])), ("Zhotovitel", zhotovitel), ("Druh zakázky", e(druh_popis)),
+    fakta = [("Investor", e(ref["investor"])), ("Zhotovitel", zhotovitel),
              ("Období realizace", e(ref["obdobi"]))]
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in fakta)
     dalsi = "\n".join(dlazdice(REFERENCE[(i + k) % len(REFERENCE)], r, f"../{REFERENCE[(i + k) % len(REFERENCE)]['slug']}/") for k in (1, 2, 3))

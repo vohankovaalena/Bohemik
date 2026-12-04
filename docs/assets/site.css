@@ -3,10 +3,12 @@
    prolínání fotek v hero z návrhu 8. */
 body { background: var(--bezova); color: var(--cerna); font: 500 18px/1.6 var(--clash); }
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
-h1, h2, h3 { font-weight: 700; letter-spacing: .015em; line-height: 1.1; }
-/* Clash Display má v tučném řezu těsné mezery mezi písmeny, proto u tučného textu prostrkáváme */
+h1, h2, h3 { font-weight: 700; line-height: 1.1; }
+/* Clash Display má těsné mezery mezi písmeny, proto celý web mírně prostrkáváme (em podle velikosti písma
+   každého prvku); tučný text o kousek víc. Logo a popisky verzálkami mají vlastní hodnoty. */
+* { letter-spacing: .03em; }
 h4, b, strong, .nav > a, .link, .btn, .eyebrow, .card .go, .sticker, .ref__info small, .ref__when, .detail__facts dd,
-.clients__label, .fact, .career li a, .job summary, .job__meta span, .open__who a, .box .big, .box dd, .form label, .form legend { letter-spacing: .025em; }
+.clients__label, .career li a, .job summary, .job__meta span, .open__who a, .box .big, .box dd, .form label, .form legend { letter-spacing: .04em; }
 .h1 { font-size: clamp(40px, 5.4vw, 80px); }
 .h2 { font-size: clamp(34px, 4vw, 52px); }
 .h1 em, .h2 em { font-style: normal; color: var(--cervena); }
@@ -45,9 +47,9 @@ h4, b, strong, .nav > a, .link, .btn, .eyebrow, .card .go, .sticker, .ref__info 
 .page-head { padding: 60px 0 40px; }
 .page-head .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: end; }
 .page-head .lead { margin-top: 22px; }
-.page-head__ilu { display: flex; justify-content: center; align-items: flex-end; min-width: 0; }
-.page-head__ilu img { width: 30%; max-height: 360px; object-fit: contain; object-position: bottom; }
-.page-head__ilu img:nth-child(2) { width: 36%; }
+/* Postavičky v záhlaví mají stejnou výšku, ať jsou stejně velké bez ohledu na tvar obrázku */
+.page-head__ilu { display: flex; justify-content: center; align-items: flex-end; gap: 8px; min-width: 0; }
+.page-head__ilu img { height: clamp(150px, 19vw, 260px); width: auto; min-width: 0; object-fit: contain; object-position: bottom; }
 
 /* Ilustrované karty služeb (návrh 5) */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -61,10 +63,6 @@ a.card:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 18px 40p
 
 /* Reference – zaoblené fotky s oranžovou nálepkou (návrh 5) */
 .refs__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.tabs button { font: 600 15px/1 var(--clash); padding: 11px 18px; border-radius: 999px; border: 2px solid var(--cerna); background: transparent; color: var(--cerna); cursor: pointer; }
-.tabs button:hover { background: rgba(37, 37, 37, .06); }
-.tabs button[aria-pressed="true"] { background: var(--cerna); color: var(--bezova); }
 .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
 .ref { text-decoration: none; display: block; }
 .ref[hidden] { display: none; }
@@ -127,12 +125,14 @@ a.card:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 18px 40p
 .cta__btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
 /* Průvod postaviček nad patičkou – stojí na její horní hraně */
-.parade { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.4vw, 22px); padding-top: 40px; overflow: hidden; }
-.parade img { height: clamp(80px, 9vw, 124px); width: auto; margin-bottom: -3px; }
+.parade { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.4vw, 22px); padding: 40px 0 8px; overflow: hidden; }
+/* Postavičky stojí kousek nad spodním okrajem, ať nemají uříznuté boty */
+.parade img { height: clamp(80px, 9vw, 124px); width: auto; }
 .parade img:nth-child(odd) { height: clamp(88px, 10vw, 136px); }
+.parade img[src$="kalkulacka.png"] { height: clamp(72px, 8vw, 110px); } /* kalkulačka je vysoká, trochu menší */
 /* Tmavý pruh (Kontakt): navazuje na tmavý formulář, od něj i od patičky ho dělí oranžové čáry */
 .parade--dark { background: var(--cerna); border-bottom: 3px solid var(--cervena); padding-top: 36px; }
-.parade--dark img { margin-bottom: 0; filter: brightness(0) invert(.92); }
+.parade--dark img { filter: brightness(0) invert(.92); }
 
 /* Patička */
 .footer { background: var(--cerna); color: var(--bezova); padding: 72px 0 60px; font-size: 16px; }
@@ -149,7 +149,6 @@ a.card:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 18px 40p
   .cards, .refs, .footer__grid, .page-head .wrap { grid-template-columns: 1fr; }
   .refs { gap: 32px; }
   .ref__info { opacity: 1; transform: none; }
-  .page-head__ilu img { max-height: 220px; }
   .refs--cards { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; }
   .detail__body { grid-template-columns: 1fr; gap: 36px; margin-top: 34px; }
   .detail__photo { height: clamp(260px, 62vw, 520px); }

@@ -44,10 +44,10 @@ Web se nasazuje automaticky při každém pushi do `main` workflowem `.github/wo
 ## Před spuštěním na bohemik.cz
 
 - Odstranit `<meta name="robots" content="noindex, nofollow">` z `docs/index.html`.
-- Ověřit čísla 29 zakázek a 20 zaměstnanců. Roky na trhu se počítají samy od roku založení 2012 (`data-since` v `index.html`).
-- Web3Forms: doplnit `access_key` ve formuláři v `docs/kontakt/index.html` a odebrat blokování odeslání ve skriptu.
+- Web3Forms: klíč je doplněný, poptávky se odesílají přes `fetch` bez opuštění stránky. Po nasazení poslat testovací poptávku a ověřit, že dorazí.
 - Stránka ochrany osobních údajů (odkazuje na ni i souhlas ve formuláři).
 - Fotky referencí: Fotka Kolektorů Praha má jen 275 × 183 px (na detailu je rozmazaná), potřeba větší. Neznámý autor: Trubín (vypadá jako fotobanka, ověřit licenci), ZŠ Ležáků Hlinsko, ZŠ Komenského Slaný, Kolektory Praha. Fotky ČNB, Homolka a Planetárium jsou podle starého webu z Wikimedia Commons, ale konkrétní soubor a autora se nepodařilo dohledat. Zdroje fotek se zapisují do `FOTO` v `scripts/reference.py` a zobrazují se malým písmem dole na detailu zakázky.
-- Ověřit popisek první fotky v hero („Naše zázemí v Dobříši“) a aktuálnost pozic a kontaktů na stránkách Kariéra a Kontakt.
+- Na homepage doplnit další 3 reference (pošle klient).
+- Ověřit popisek fotky v hero („Naše zázemí v Dobříši“) a aktuálnost pozic a kontaktů na stránkách Kariéra a Kontakt.
 - Logo a ilustrace jako SVG, fotky v plném rozlišení.
 - Vlastní doména: soubor `docs/CNAME` a DNS záznamy.

@@ -6,21 +6,22 @@
 <title>Kontakt | bohemik.</title>
 <meta name="description" content="Bohemik s.r.o., Pražská 636, 263 01 Dobříš. Tel. +420 326 722 707, info@bohemik.cz. Poptávka stavby nebo zakázky TZB.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="../assets/base.css?v=2026-11-25-2">
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-25-2">
+<link rel="stylesheet" href="../assets/base.css?v=2026-12-04-1">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-04-1">
 <style>
-  /* Kontaktní karty, v každé postavička */
+  /* Kontaktní karty */
   .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .box { position: relative; background: var(--bila); border-radius: 26px; padding: 34px 36px 36px; min-height: 250px; overflow: hidden; font-size: 17px; line-height: 1.6; }
   .box--blue { background: var(--modra); }
   .box h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--hneda); margin-bottom: 14px; }
   .box .big { display: block; font-weight: 700; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; text-decoration: none; }
   .box a.big:hover { color: var(--hneda); }
-  .box p { margin-top: 14px; max-width: 64%; }
-  .box dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; max-width: 70%; }
+  .box p { margin-top: 14px; }
+  .box dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; }
+  .box dd a { text-decoration: none; }
+  .box dd a:hover { color: var(--hneda); }
   .box dt { color: #666; }
   .box dd { margin: 0; font-weight: 600; }
-  .box > img { position: absolute; right: 26px; bottom: -6px; height: 190px; width: auto; }
   .box .link { display: inline-block; margin-top: 16px; }
 
   /* Poptávkový formulář */
@@ -53,6 +54,8 @@
   .form .form__consent input:focus-visible { outline: 3px solid var(--cervena); outline-offset: 2px; }
   .form__send { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .form__ok { grid-column: 1 / -1; background: var(--modra); border-radius: 12px; padding: 14px 16px; font-weight: 600; }
+  .form__ok--err { background: #f6d3cf; }
+  .form .botcheck { display: none; }
 
   @media (max-width: 960px) {
     .contacts, .ask .wrap { grid-template-columns: 1fr; }
@@ -62,12 +65,6 @@
   @media (max-width: 860px) {
     .form { grid-template-columns: 1fr; padding: 26px 20px; }
     .box { padding: 28px 24px 30px; }
-    .box > img { height: 130px; right: 14px; }
-    .box p, .box dl { max-width: 72%; }
-  }
-  @media (max-width: 480px) {
-    .box > img { display: none; }
-    .box p, .box dl { max-width: none; }
   }
 </style>
 </head>
@@ -90,9 +87,9 @@
   <div>
     <span class="eyebrow">Kontakt</span>
     <h1 class="h1">Pojďme stavět <em>spolu.</em></h1>
-    <p class="lead">Napište nám, zavolejte, nebo se zastavte v Dobříši. Kávu máme vždycky připravenou.</p>
+    <p class="lead">Napište nám, zavolejte, nebo se zastavte na Dobříši.</p>
   </div>
-  <div class="page-head__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/kabel.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/boss.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/sanony.png" alt=""></div>
+  <div class="page-head__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/kalkulacka.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/boss.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/sanony.png" alt=""></div>
 </div></section>
 
 <section class="section" style="padding-top:40px"><div class="wrap contacts">
@@ -102,14 +99,11 @@
     <a class="big" href="mailto:info@bohemik.cz">info@bohemik.cz</a>
     <p>Pražská 636, 263 01 Dobříš</p>
     <a class="link" href="https://mapy.com/fnc/v1/search?query=Pra%C5%BEsk%C3%A1%20636%2C%20Dob%C5%99%C3%AD%C5%A1">Ukázat na mapě ↗</a>
-    <img class="ilu-hop" src="../assets/img/ilu/kabel.png" alt="">
   </div>
   <div class="box">
     <h2>Nábor, finance a administrativa</h2>
     <span class="big">Ing. Alena Bártová</span>
     <p><a href="tel:+420602417831">+420 602 417 831</a><br><a href="mailto:alena.bartova@bohemik.cz">alena.bartova@bohemik.cz</a></p>
-    <a class="link" href="../kariera/">Volné pozice →</a>
-    <img class="ilu-hop" src="../assets/img/ilu/kalkulacka.png" alt="">
   </div>
   <div class="box box--blue">
     <h2>Fakturační údaje</h2>
@@ -119,14 +113,14 @@
       <dt>DIČ</dt><dd>CZ24265021</dd>
       <dt>Datová schránka</dt><dd>cj8jye8</dd>
       <dt>Zápis</dt><dd>Městský soud v Praze, C 198858</dd>
+      <dt>Fakturační e-mail</dt><dd><a href="mailto:fakturace@bohemik.cz">fakturace@bohemik.cz</a></dd>
     </dl>
-    <img class="ilu-hop" src="../assets/img/ilu/sanony.png" alt="">
   </div>
-  <div class="box" id="servis">
-    <h2>Servis VZT</h2>
-    <a class="big" href="mailto:servis@bohemik.cz">servis@bohemik.cz</a>
-    <p>Servis vzduchotechniky na zařízeních, která jsme sami realizovali.<br><b>Tel. <a href="tel:+420725309691">+420 725 309 691</a></b></p>
-    <img class="ilu-hop" src="../assets/img/ilu/vzt.png" alt="">
+  <div class="box" id="pozice">
+    <h2>Volné pozice</h2>
+    <span class="big">Přidejte se k nám</span>
+    <p>Hledáme stavbyvedoucího, rozpočtáře / přípraváře a instalatéra / topenáře. Pošlete životopis na <a href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a>.</p>
+    <a class="link" href="../kariera/">Volné pozice →</a>
   </div>
 </div></section>
 
@@ -138,14 +132,15 @@
     <div class="ask__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/cihly.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/helma.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/trubky.png" alt=""></div>
   </div>
   <form class="form" action="https://api.web3forms.com/submit" method="post">
-    <!-- Web3Forms: doplnit přístupový klíč a odebrat blokování odeslání ve skriptu dole -->
-    <input type="hidden" name="access_key" value="DOPLNIT">
+    <!-- Web3Forms: poptávky chodí e-mailem na adresu, pod kterou je klíč zaregistrovaný -->
+    <input type="hidden" name="access_key" value="55bdaee0-d76b-45c8-b55d-69e291a13d79">
     <input type="hidden" name="subject" value="Poptávka z webu bohemik.cz">
+    <input type="hidden" name="from_name" value="Web bohemik.cz">
+    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
     <fieldset class="full"><legend>Typ zakázky</legend>
       <div class="types">
         <label><input type="radio" name="typ" value="Generální dodávka" checked><span>Generální dodávka</span></label>
         <label><input type="radio" name="typ" value="TZB"><span>TZB</span></label>
-        <label><input type="radio" name="typ" value="Servis VZT"><span>Servis VZT</span></label>
         <label><input type="radio" name="typ" value="Jiné"><span>Jiné</span></label>
       </div>
     </fieldset>
@@ -173,12 +168,25 @@
   <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="../assets/site.js?v=2026-11-25-2"></script>
+<script src="../assets/site.js?v=2026-12-04-1"></script>
 <script>
-  // Formulář zatím není napojený na Web3Forms (chybí přístupový klíč)
-  document.querySelector(".form").addEventListener("submit", (e) => {
+  // Odeslání poptávky přes Web3Forms bez opuštění stránky
+  document.querySelector(".form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!e.target.querySelector(".form__ok")) e.target.insertAdjacentHTML("beforeend", '<p class="form__ok">Formulář zatím neodesílá. Napište nám prosím na <a class="link" href="mailto:info@bohemik.cz">info@bohemik.cz</a>.</p>');
+    const form = e.target, btn = form.querySelector("button[type=submit]");
+    form.querySelector(".form__ok")?.remove();
+    const say = (html, err) => form.insertAdjacentHTML("beforeend", `<p class="form__ok${err ? " form__ok--err" : ""}" role="status">${html}</p>`);
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      form.reset();
+      say("Děkujeme, poptávka odešla. Ozveme se co nejdříve.");
+    } catch {
+      say('Poptávku se nepodařilo odeslat. Napište nám prosím na <a class="link" href="mailto:info@bohemik.cz">info@bohemik.cz</a>.', true);
+    }
+    btn.disabled = false;
   });
 </script>
 </body>

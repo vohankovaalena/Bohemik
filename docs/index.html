@@ -7,18 +7,16 @@
 <meta name="description" content="Jsme česká stavební firma. Realizujeme generální dodávky veřejných zakázek a TZB. Zajišťujeme servis VZT.">
 <!-- Draft: dokud web neběží na bohemik.cz, nechceme ho ve vyhledávačích. Při spuštění odstranit. -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="assets/base.css?v=2026-11-25-2">
-<link rel="stylesheet" href="assets/site.css?v=2026-11-25-2">
+<link rel="stylesheet" href="assets/base.css?v=2026-12-04-1">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-04-1">
 <style>
   /* Hlavní stránka – základ je návrh 7 (templates/varianta-7.html). */
 
-  /* Hero: první je budova z návrhu 7, pak se prolínají fotky zakázek (návrh 8).
-     Fotka vyplní celou plochu. Přes ni je světlý gradient, nejsilnější vlevo dole pod textem,
-     jinde je fotka skoro bez závoje. Text je černý se zvýrazněním v oranžové. */
+  /* Hero: fotka sídla Bohemiku přes celou plochu. Přes ni je světlý gradient,
+     nejsilnější vlevo dole pod textem, jinde je fotka skoro bez závoje. Text je celý černý. */
   .hero { position: relative; height: clamp(480px, 66.667vw, calc(100svh - 96px)); background: var(--bezova); color: var(--cerna); overflow: hidden; }
   .hero__stage { position: absolute; inset: 0; overflow: hidden; }
-  .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
-  .hero__slide.is-on { opacity: 1; }
+  .hero__slide { position: absolute; inset: 0; }
   .hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero__stage::after { content: ""; position: absolute; inset: 0; background:
       radial-gradient(ellipse 92% 105% at 0% 100%, rgba(237,235,232,.96) 0%, rgba(237,235,232,.9) 48%, rgba(237,235,232,.5) 70%, rgba(237,235,232,0) 92%),
@@ -27,50 +25,44 @@
   .hero__text { position: absolute; z-index: 2; left: max(24px, calc((100% - 1200px) / 2)); bottom: 56px; width: min(760px, 100% - 48px); }
   .hero h1 { font-size: clamp(34px, 4.4vw, 66px); line-height: 1.06; text-shadow: 0 0 2px rgba(255,255,255,.55), 0 0 14px rgba(255,255,255,.7), 0 0 34px rgba(255,255,255,.45); } /* jemná bílá záře pro čitelnost na fotce */
   .hero__sub { margin-top: 16px; font-size: clamp(17px, 1.5vw, 21px); max-width: 560px; }
-  .hero h1 em { font-style: normal; color: var(--cervena); }
   .hero__cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
   /* Popisek fotky vpravo dole leží přímo na fotce, proto je světlý se stínem */
   .hero__now { position: absolute; z-index: 2; right: max(24px, calc((100% - 1200px) / 2)); bottom: 56px; text-align: right; font-size: 15px; line-height: 1.4; max-width: 320px; color: var(--bezova); text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
   .hero__now small { display: block; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: var(--bezova); margin-bottom: 4px; }
   .hero__now b { display: block; font-size: 19px; }
-  .hero__now i { display: block; font-style: normal; font-size: 12px; color: rgba(237, 235, 232, .75); margin-top: 2px; }
-  .hero__dots { display: flex; justify-content: flex-end; gap: 6px; margin-top: 14px; }
-  .hero__dots button { width: 30px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(237, 235, 232, .55); cursor: pointer; }
-  .hero__dots button[aria-current="true"] { background: var(--cervena); }
 
   /* Pás log */
   .clients { display: flex; align-items: center; gap: 40px; padding: 30px 0; }
   .clients__label { flex: none; font-weight: 700; font-size: 20px; }
-  .clients .marquee { flex: 1; }
-  .clients .marquee__track { gap: 76px; }
-  .clients img { height: 60px; width: auto; transition: opacity .2s; }
+  /* Pás log jede sám (skript dole), ale jde i posouvat prstem nebo touchpadem */
+  .clients .marquee { flex: 1; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .clients .marquee::-webkit-scrollbar { display: none; }
+  /* Mezera jako margin u každého loga, ať posun o polovinu pásu přesně navazuje na kopii */
+  .clients .marquee__track { gap: 0; animation: none; }
+  .clients .marquee__track a { margin-right: 76px; }
+  /* Všechna loga mají zhruba stejnou plochu: výška = základ / odmocnina poměru stran (--k u každého loga),
+     takže široká loga jsou nižší a hranatá vyšší */
+  .clients { --logo: 76px; }
+  .clients img { height: calc(var(--logo) * var(--k, .7)); width: auto; transition: opacity .2s; }
   .clients a { flex: none; display: block; }
   .clients a:hover img { opacity: .6; }
 
   /* O nás */
   .about__head { text-align: center; max-width: 860px; margin: 0 auto 56px; }
   .about__head p { margin-top: 18px; font-size: 20px; }
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
-  .fact { background: var(--modra); border-radius: 26px; padding: 34px 24px; text-align: center; font-weight: 700; font-size: 21px; line-height: 1.3; }
-  .fact strong { display: block; color: var(--cervena); font-size: clamp(48px, 5vw, 68px); line-height: 1; margin-bottom: 8px; letter-spacing: .01em; }
   .refs__more { margin-top: 50px; text-align: center; }
 
   /* Kariéra */
-  .career { background: var(--modra); border-radius: 30px; padding: 60px 56px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; overflow: hidden; }
-  .career > div:first-child { padding-bottom: 56px; }
+  .career { background: var(--modra); border-radius: 30px; padding: 60px 56px 56px; }
+  .career > div { max-width: 760px; }
   .career .h2 { margin-bottom: 14px; }
   .career ul { margin: 18px 0 30px; }
   .career li a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 2px solid rgba(37, 37, 37, .14); text-decoration: none; font-weight: 700; font-size: 20px; }
   .career li a span { font-weight: 500; font-size: 15px; color: #4a4a4a; }
   .career li a:hover { color: var(--hneda); }
-  .career__ilu { display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
-  .career__ilu img { width: 33%; height: auto; max-height: 340px; object-fit: contain; object-position: bottom; }
 
   @media (max-width: 960px) {
-    .facts, .career { grid-template-columns: 1fr; }
-    .career { padding: 40px 26px 0; }
-    .career > div:first-child { padding-bottom: 0; }
-    .career__ilu img { max-height: 200px; }
+    .career { padding: 40px 26px; }
     .career li a { flex-direction: column; gap: 2px; }
   }
   @media (max-width: 860px) {
@@ -84,7 +76,7 @@
     .hero h1 br { display: none; } /* zalomení řádků claimu jen na desktopu */
     .clients { flex-direction: column; align-items: flex-start; gap: 14px; }
     .clients .marquee { width: 100%; }
-    .clients img { height: 46px; }
+    .clients { --logo: 58px; }
   }
 </style>
 </head>
@@ -106,23 +98,16 @@
 <section class="hero" aria-label="Úvod">
   <div class="hero__stage" aria-hidden="true">
     <!-- Popisek první fotky ověřit u Bohemiku -->
-    <div class="hero__slide is-on" data-t="Bohemik" data-d="Naše zázemí v Dobříši"><img src="assets/img/hero.jpg" alt=""></div>
-    <div class="hero__slide" data-f="Foto: Wikimedia Commons" data-t="Česká národní banka" data-d="Dochlazení budovy ústředí, výměna VZT · od 2020"><img src="assets/img/ref/cnb.jpg" alt=""></div>
-    <div class="hero__slide" data-f="Foto: Wikimedia Commons" data-t="Nemocnice Na Homolce" data-d="Přestavby pracovišť včetně technologií · od 2021"><img src="assets/img/ref/homolka.jpg" alt=""></div>
-    <div class="hero__slide" data-f="Foto: Wikimedia Commons" data-t="Planetárium Praha" data-d="VZT, klimatizace, vytápění a MaR · 2025"><img src="assets/img/ref/planetarium.jpg" alt=""></div>
-    <div class="hero__slide" data-f="Foto: Masarykova nemocnice Rakovník" data-t="Masarykova nemocnice Rakovník" data-d="Rekonstrukce akutní péče · 2022-2023"><img src="assets/img/ref/rakovnik.jpg" alt=""></div>
-    <div class="hero__slide" data-t="Plavecký bazén Kralupy" data-d="Rekonstrukce, III. etapa · 2022-2023"><img src="assets/img/ref/bazen-kralupy.jpg" alt=""></div>
-    <div class="hero__slide" data-f="Foto: Toklick, CC BY-SA 4.0, Wikimedia Commons" data-t="Národní technické muzeum" data-d="Doplnění chlazení ve 2. a 3. NP · 2024"><img src="assets/img/ref/ntm.jpg" alt=""></div>
+    <div class="hero__slide"><img src="assets/img/hero.jpg" alt=""></div>
   </div>
   <div class="hero__text">
-    <h1>Jsme česká<br> <em>stavební firma</em><br> s&nbsp;vlastní divizí&nbsp; <em>TZB</em>.</h1>
+    <h1>Jsme česká<br> stavební firma<br> s&nbsp;vlastní divizí&nbsp; TZB.</h1>
     <p class="hero__sub">Realizujeme generální dodávky veřejných zakázek a&nbsp;zajišťujeme servis VZT.</p>
     <div class="hero__cta"><a class="btn btn--red" href="#reference">Naše reference →</a><a class="btn btn--line" href="kontakt/">Kontakt</a></div>
   </div>
-  <div class="hero__now" aria-live="polite">
+  <div class="hero__now">
     <small>Na fotce</small>
-    <b data-now-t>Bohemik</b><span data-now-d>Naše zázemí v Dobříši</span><i data-now-f></i>
-    <div class="hero__dots" role="group" aria-label="Přepnout fotku"></div>
+    <b>Bohemik</b><span>Naše zázemí v Dobříši</span>
   </div>
 </section>
 
@@ -130,10 +115,9 @@
   <section class="clients" aria-label="Klienti">
     <span class="clients__label">Důvěřují nám:</span>
     <div class="marquee"><div class="marquee__track">
-      <a href="https://www.cnb.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/cnb.png" alt="Česká národní banka"></a><a href="https://www.nemorako.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/rakovnik.png" alt="Masarykova nemocnice Rakovník"></a><a href="https://www.meuslany.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/slany.png" alt="Královské město Slaný"></a><a href="https://www.fnmotol.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/motol.png" alt="Fakultní nemocnice Motol a Homolka"></a>
-      <a href="https://www.cnb.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/cnb.png" alt=""></a><a href="https://www.nemorako.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/rakovnik.png" alt=""></a><a href="https://www.meuslany.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/slany.png" alt=""></a><a href="https://www.fnmotol.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/motol.png" alt=""></a>
-      <a href="https://www.cnb.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/cnb.png" alt=""></a><a href="https://www.nemorako.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/rakovnik.png" alt=""></a><a href="https://www.meuslany.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/slany.png" alt=""></a><a href="https://www.fnmotol.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/motol.png" alt=""></a>
-      <a href="https://www.cnb.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/cnb.png" alt=""></a><a href="https://www.nemorako.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/rakovnik.png" alt=""></a><a href="https://www.meuslany.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/slany.png" alt=""></a><a href="https://www.fnmotol.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/motol.png" alt=""></a>
+      <a href="https://www.cnb.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/cnb.png" style="--k:0.80" alt="Česká národní banka"></a><a href="https://www.ikem.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/ikem.png" style="--k:0.72" alt="IKEM"></a><a href="https://www.meuslany.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/slany.png" style="--k:0.68" alt="Královské město Slaný"></a><a href="https://www.prg.aero/" target="_blank" rel="noopener"><img src="assets/img/logos/letiste-praha.png" style="--k:0.55" alt="Letiště Praha"></a><a href="https://www.fnmotol.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/motol.png" style="--k:0.76" alt="Fakultní nemocnice Motol a Homolka"></a><a href="https://www.planetum.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/planetum.png" style="--k:0.44" alt="Planetum"></a><a href="https://www.nemorako.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/rakovnik.png" style="--k:0.58" alt="Masarykova nemocnice Rakovník"></a><a href="https://www.mestokralupy.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/kralupy.png" style="--k:0.68" alt="Město Kralupy nad Vltavou"></a><a href="https://www.ftn.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/thomayerova.png" style="--k:0.95" alt="Fakultní Thomayerova nemocnice"></a><a href="https://www.trubin.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/trubin.png" style="--k:0.59" alt="Obec Trubín"></a><a href="https://www.mestolibusin.cz/" target="_blank" rel="noopener"><img src="assets/img/logos/libusin.png" style="--k:0.50" alt="Město Libušín"></a>
+      <!-- kopie pro plynulé dokola -->
+      <a href="https://www.cnb.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/cnb.png" style="--k:0.80" alt=""></a><a href="https://www.ikem.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/ikem.png" style="--k:0.72" alt=""></a><a href="https://www.meuslany.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/slany.png" style="--k:0.68" alt=""></a><a href="https://www.prg.aero/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/letiste-praha.png" style="--k:0.55" alt=""></a><a href="https://www.fnmotol.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/motol.png" style="--k:0.76" alt=""></a><a href="https://www.planetum.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/planetum.png" style="--k:0.44" alt=""></a><a href="https://www.nemorako.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/rakovnik.png" style="--k:0.58" alt=""></a><a href="https://www.mestokralupy.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/kralupy.png" style="--k:0.68" alt=""></a><a href="https://www.ftn.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/thomayerova.png" style="--k:0.95" alt=""></a><a href="https://www.trubin.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/trubin.png" style="--k:0.59" alt=""></a><a href="https://www.mestolibusin.cz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/libusin.png" style="--k:0.50" alt=""></a>
     </div></div>
   </section>
 </div>
@@ -141,17 +125,12 @@
 <section class="section" id="o-nas"><div class="wrap">
   <div class="about__head">
     <h2 class="h2">Stavíme, modernizujeme, servisujeme.</h2>
-    <p>Jsme generální dodavatel veřejných zakázek. Realizujeme stavby, rekonstrukce a přestavby objektů občanské vybavenosti: nemocnic, škol, sportovišť a kulturních institucí.</p>
+    <p>Jsme generální dodavatel veřejných zakázek. Realizujeme novostavby, rekonstrukce a přestavby objektů občanské vybavenosti: nemocnic, škol, sportovišť a kulturních institucí. Významnou součástí našich realizací je TZB. Provádíme také servisy a údržbu na námi realizovaných zakázkách.</p>
   </div>
   <div class="cards">
-    <a class="card" href="reference/#vz"><div class="card__ilu"><img class="ilu-hop" src="assets/img/ilu/cihly.png" alt=""></div><h3>Veřejné zakázky</h3><p>Generální dodávky staveb, rekonstrukcí a přestaveb.</p><span class="go">Reference →</span></a>
-    <a class="card" href="reference/#tzb"><div class="card__ilu"><img class="ilu-hop" src="assets/img/ilu/trubky.png" alt=""></div><h3>Zakázky TZB</h3><p>VZT, chlazení, MaR a ZTI.</p><span class="go">Reference →</span></a>
-    <a class="card" href="kontakt/"><div class="card__ilu"><img class="ilu-hop" src="assets/img/ilu/vzt.png" alt=""></div><h3>Servis VZT</h3><p>Servis vzduchotechniky na námi realizovaných zakázkách.</p><span class="go">Kontakt →</span></a>
-  </div>
-  <div class="facts">
-    <div class="fact"><strong>29</strong>realizovaných zakázek</div>
-    <div class="fact"><strong>20</strong>vlastních zaměstnanců</div>
-    <div class="fact"><strong data-since="2012">14</strong>let na trhu</div>
+    <a class="card" href="reference/"><div class="card__ilu"><img class="ilu-hop" src="assets/img/ilu/helma.png" alt=""></div><h3>Veřejné zakázky</h3><p>Generální dodávky staveb, rekonstrukcí a přestaveb.</p><span class="go">Reference →</span></a>
+    <a class="card" href="reference/"><div class="card__ilu"><img class="ilu-hop" src="assets/img/ilu/vzt.png" alt=""></div><h3>Zakázky TZB</h3><p>VZT, chlazení, MaR a ZTI.</p><span class="go">Reference →</span></a>
+    <a class="card" href="kontakt/#poptavka"><div class="card__ilu"><img class="ilu-hop" src="assets/img/ilu/cihly.png" alt=""></div><h3>Soukromá výstavba</h3><p>Výstavba rodinných a bytových domů.</p><span class="go">Poptat →</span></a>
   </div>
 </div></section>
 
@@ -160,11 +139,14 @@
     <h2 class="h2">reference:</h2>
   </div>
   <div class="refs">
-    <a class="ref" href="reference/homolka/" data-c="vz"><div class="ref__img"><img src="assets/img/ref/homolka.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>od 2021</small>Přestavby pracovišť včetně technologií</div></div><h3>Nemocnice Na Homolce</h3></a>
-    <a class="ref" href="reference/planetarium/" data-c="tzb"><div class="ref__img"><img src="assets/img/ref/planetarium.jpg" alt="" loading="lazy"><span class="sticker">TZB</span><div class="ref__info"><small>2025</small>Rekonstrukce VZT, klimatizace, vytápění a MaR</div></div><h3>Planetárium Praha</h3></a>
-    <a class="ref" href="reference/cnb/" data-c="vz"><div class="ref__img"><img src="assets/img/ref/cnb.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>od 2020</small>Dochlazení budovy ústředí, výměna VZT, bezbariérový vstup</div></div><h3>ČNB Praha</h3></a>
+    <a class="ref" href="reference/homolka/"><div class="ref__img"><img src="assets/img/ref/homolka.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>od 2021</small>Přestavby pracovišť včetně technologií</div></div><h3>Nemocnice Na Homolce</h3></a>
+    <a class="ref" href="reference/planetarium/"><div class="ref__img"><img src="assets/img/ref/planetarium.jpg" alt="" loading="lazy"><span class="sticker">TZB</span><div class="ref__info"><small>2025</small>Rekonstrukce VZT, klimatizace, vytápění a MaR</div></div><h3>Planetárium Praha</h3></a>
+    <a class="ref" href="reference/cnb/"><div class="ref__img"><img src="assets/img/ref/cnb.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>od 2020</small>Dochlazení budovy ústředí, výměna VZT, bezbariérový vstup</div></div><h3>ČNB Praha</h3></a>
+    <a class="ref" href="reference/trubin/"><div class="ref__img"><img src="assets/img/ref/trubin.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>2025-2026</small>Nový objekt pro dětské skupiny včetně zpevněných ploch a parkování</div></div><h3>Dětská skupina Trubín</h3></a>
+    <a class="ref" href="reference/ntm/"><div class="ref__img"><img src="assets/img/ref/ntm.jpg" alt="" loading="lazy"><span class="sticker">TZB</span><div class="ref__info"><small>2024</small>Doplnění chlazení do 2. a 3. patra budovy muzea</div></div><h3>Národní technické muzeum Praha</h3></a>
+    <a class="ref" href="reference/rakovnik/"><div class="ref__img"><img src="assets/img/ref/rakovnik.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>2022-2023</small>Rekonstrukce akutní péče</div></div><h3>Nemocnice Rakovník</h3></a>
   </div>
-  <p class="credits">Foto: Wikimedia Commons.</p>
+  <p class="credits">Foto: Wikimedia Commons (Na Homolce, Planetárium, ČNB) · Toklick, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg">Wikimedia Commons</a> (Národní technické muzeum) · Masarykova nemocnice Rakovník (Nemocnice Rakovník)</p>
   <div class="refs__more"><a class="btn btn--line" href="reference/">Všechny reference →</a></div>
 </div></section>
 
@@ -180,7 +162,6 @@
       </ul>
       <a class="btn btn--dark" href="kariera/">Kariéra v Bohemiku</a>
     </div>
-    <div class="career__ilu" aria-hidden="true"><img class="ilu-hop" src="assets/img/ilu/helma.png" alt=""><img class="ilu-hop" src="assets/img/ilu/boss.png" alt=""><img class="ilu-hop" src="assets/img/ilu/naradi.png" alt=""></div>
   </div>
 </div></section>
 
@@ -203,30 +184,41 @@
   <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="assets/site.js?v=2026-11-25-2"></script>
+<script src="assets/site.js?v=2026-12-04-1"></script>
 <script>
-  // Hero: prolínání fotek s popiskem a tečkami
+  // Pás log: posouvá se sám, a když na něj uživatel sáhne (prst, touchpad, myš), zastaví se
+  // a nechá se posouvat ručně. Pás obsahuje logo dvakrát, takže po půlce skočí na začátek bez viditelného skoku.
   (() => {
-    const slides = document.querySelectorAll(".hero__slide");
-    const dots = document.querySelector(".hero__dots");
-    const t = document.querySelector("[data-now-t]"), d = document.querySelector("[data-now-d]"), f = document.querySelector("[data-now-f]");
-    let i = 0, timer;
-    const show = (n) => {
-      i = n;
-      slides.forEach((s, k) => s.classList.toggle("is-on", k === n));
-      dots.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === n)));
-      t.textContent = slides[n].dataset.t; d.textContent = slides[n].dataset.d; f.textContent = slides[n].dataset.f || "";
+    const m = document.querySelector(".clients .marquee"), track = m.firstElementChild;
+    const speed = 40; // px za sekundu
+    let pos = 0, last = 0, holdUntil = 0, hover = false;
+    const half = () => track.scrollWidth / 2;
+    const wrap = () => {
+      const h = half();
+      if (m.scrollLeft > h + 1) m.scrollLeft -= h;
+      else if (m.scrollLeft < 1) m.scrollLeft += h;
+      pos = m.scrollLeft;
     };
-    slides.forEach((s, k) => {
-      const b = document.createElement("button");
-      b.setAttribute("aria-label", s.dataset.t);
-      b.addEventListener("click", () => { show(k); clearInterval(timer); });
-      dots.appendChild(b);
-    });
-    show(0);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((i + 1) % slides.length), 6000);
+    const hold = (ms) => { holdUntil = performance.now() + ms; };
+    m.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    m.addEventListener("pointerleave", () => { hover = false; });
+    m.addEventListener("touchstart", () => hold(1e9), { passive: true });
+    m.addEventListener("touchend", () => hold(2500), { passive: true });
+    m.addEventListener("wheel", () => hold(2500), { passive: true });
+    m.addEventListener("scroll", () => { if (performance.now() < holdUntil || hover) wrap(); }, { passive: true });
+    const auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = (now) => {
+      const dt = last ? Math.min(now - last, 100) / 1000 : 0;
+      last = now;
+      if (auto && !hover && now >= holdUntil) {
+        pos += speed * dt;
+        if (pos >= half()) pos -= half();
+        m.scrollLeft = pos;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   })();
-
 </script>
 </body>
 </html>

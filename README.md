@@ -48,6 +48,6 @@ Web se nasazuje automaticky při každém pushi do `main` workflowem `.github/wo
 - Stránka ochrany osobních údajů (odkazuje na ni i souhlas ve formuláři).
 - Fotky referencí: Fotka Kolektorů Praha má jen 275 × 183 px (na detailu je rozmazaná), potřeba větší. Neznámý autor: Trubín (vypadá jako fotobanka, ověřit licenci), ZŠ Ležáků Hlinsko, ZŠ Komenského Slaný, Kolektory Praha. Fotky ČNB, Homolka a Planetárium jsou podle starého webu z Wikimedia Commons, ale konkrétní soubor a autora se nepodařilo dohledat. Zdroje fotek se zapisují do `FOTO` v `scripts/reference.py` a zobrazují se malým písmem dole na detailu zakázky.
 - Na homepage doplnit další 3 reference (pošle klient).
-- Ověřit popisek fotky v hero („Naše zázemí v Dobříši“) a aktuálnost pozic a kontaktů na stránkách Kariéra a Kontakt.
+- Ověřit popisek fotky v hero („Naše zázemí na Dobříši“) a aktuálnost pozic a kontaktů na stránkách Kariéra a Kontakt.
 - Logo a ilustrace jako SVG, fotky v plném rozlišení.
 - Vlastní doména: soubor `docs/CNAME` a DNS záznamy.

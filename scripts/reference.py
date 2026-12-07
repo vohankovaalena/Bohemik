@@ -8,9 +8,12 @@ Z dat v seznamu REFERENCE níže vytvoří:
 Úprava referencí: upravte data níže a spusťte  python3 scripts/reference.py
 Fotky patří do docs/assets/img/ref/. Stavba bez fotky dostane zástupný obrázek
 s postavičkou. Další fotky do galerie se přidávají do seznamu "fotky".
+Na konci se spustí i scripts/seo.py (SEO bloky ručních stránek, sitemap.xml, robots.txt).
 """
 from html import escape
 from pathlib import Path
+
+import seo
 
 ROOT = Path(__file__).resolve().parent.parent / "docs"
 
@@ -235,23 +238,21 @@ def footer(r):
     <div><h4>Web</h4><a href="{r}#o-nas">o nás</a><br><a href="{r}reference/">reference</a><br><a href="{r}kariera/">kariéra</a><br><a href="{r}kontakt/">kontakt</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/bohemik.cz/">Instagram ↗</a><br><a href="https://www.facebook.com/Bohemikcz">Facebook ↗</a><br><a href="https://www.linkedin.com/company/bohemik">LinkedIn ↗</a></div>
   </div>
-  <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
+  <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="{r}ochrana-osobnich-udaju/">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="{r}assets/site.js?v=2026-12-07-1"></script>"""
+<script src="{r}assets/site.js?v=2026-12-07-2"></script>"""
 
 
-def page(r, title, desc, body, script=""):
+def page(r, title, desc, body, script="", cesta="", obrazek=None, typ="website", data=()):
     return f"""<!doctype html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="{r}assets/base.css?v=2026-12-07-1">
-<link rel="stylesheet" href="{r}assets/site.css?v=2026-12-07-1">
+{seo.head(cesta, title, desc, r, obrazek, typ, data)}
+<link rel="stylesheet" href="{r}assets/base.css?v=2026-12-07-2">
+<link rel="stylesheet" href="{r}assets/site.css?v=2026-12-07-2">
 </head>
 <body>
 <!-- Vygenerováno skriptem scripts/reference.py, neupravujte ručně, změny dělejte v datech skriptu. -->
@@ -311,7 +312,8 @@ def prehled():
 </div></section>"""
     html = page(r, "Reference | bohemik.",
                 "Referenční stavby Bohemik od roku 2020: generální dodávky veřejných zakázek a zakázky TZB pro nemocnice, banky a města.",
-                body)
+                body, cesta="reference/",
+                data=[seo.drobky(("bohemik.", ""), ("Reference", "reference/"))])
     (ROOT / "reference" / "index.html").write_text(html, encoding="utf-8")
 
 
@@ -370,8 +372,62 @@ def detail(i, ref):
     out = ROOT / "reference" / ref["slug"]
     out.mkdir(parents=True, exist_ok=True)
     html = page(r, f"{ref['nazev']} | reference | bohemik.",
-                f"{ref['nazev']}: {ref['perex']} Investor {ref['investor']}, {ref['obdobi']}.", body)
+                f"{ref['nazev']}: {ref['perex']} Investor {ref['investor']}, {ref['obdobi']}.", body,
+                cesta=f"reference/{ref['slug']}/", typ="article",
+                obrazek=f"{seo.SITE}assets/img/ref/{ref['fotky'][0]}" if ref["fotky"] else None,
+                data=[seo.drobky(("bohemik.", ""), ("Reference", "reference/"),
+                                 (ref["nazev"], f"reference/{ref['slug']}/"))])
     (out / "index.html").write_text(html, encoding="utf-8")
+
+
+def llms():
+    """docs/llms.txt: stručný popis firmy pro AI vyhledávače a asistenty (GEO)."""
+    S = seo.SITE
+    refs = "\n".join(f"- [{x['nazev']}]({S}reference/{x['slug']}/): {x['perex']} Investor {x['investor']}, {x['obdobi']}."
+                     for x in REFERENCE)
+    pozice = "\n".join(f"- [{n}]({S}kariera/#{s}): {p}" for s, n, p in seo.POZICE)
+    text = f"""# Bohemik s.r.o.
+
+> Česká stavební firma z Dobříše (Středočeský kraj) s vlastní divizí TZB. Jako generální dodavatel realizuje veřejné
+> zakázky: novostavby, rekonstrukce a přestavby nemocnic, škol, sportovišť a kulturních institucí. Dodává a montuje
+> vzduchotechniku, chlazení, MaR a ZTI a zajišťuje servis a údržbu na zakázkách, které sama realizovala.
+> Staví také rodinné a bytové domy pro soukromé investory.
+
+## Základní údaje
+
+- Název: Bohemik s.r.o. (značka „bohemik.“)
+- IČ 24265021, DIČ CZ24265021, zápis: Městský soud v Praze, oddíl C, vložka 198858
+- Kancelář: Pražská 636, 263 01 Dobříš
+- Telefon: +420 326 722 707, e-mail: info@bohemik.cz, fakturace: fakturace@bohemik.cz
+- Působnost: Praha, Středočeský kraj a celá Česká republika
+- Web: {S}
+
+## Co děláme
+
+- Veřejné zakázky: generální dodávky staveb, rekonstrukcí a přestaveb
+- Zakázky TZB: vzduchotechnika (VZT), klimatizace a chlazení, měření a regulace (MaR), zdravotně technické instalace (ZTI)
+- Servis a údržba vzduchotechniky na námi realizovaných zakázkách
+- Soukromá výstavba: rodinné a bytové domy
+
+## Reference
+
+{refs}
+
+## Volné pozice
+
+{pozice}
+
+Životopisy: tereza.tousova@bohemik.cz
+
+## Stránky
+
+- [Hlavní stránka]({S})
+- [Reference]({S}reference/)
+- [Kariéra]({S}kariera/)
+- [Kontakt a poptávkový formulář]({S}kontakt/)
+- [Ochrana osobních údajů]({S}ochrana-osobnich-udaju/)
+"""
+    (ROOT / "llms.txt").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -379,3 +435,5 @@ if __name__ == "__main__":
     for i, ref in enumerate(REFERENCE):
         detail(i, ref)
     print(f"Hotovo: přehled a {len(REFERENCE)} detailů v {ROOT / 'reference'}")
+    llms()
+    seo.main()

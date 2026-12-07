@@ -1,0 +1,6 @@
+# Vyhledávače i AI asistenti (GPTBot, ClaudeBot, PerplexityBot…) smějí procházet celý web.
+User-agent: *
+Allow: /
+Disallow: /templates/
+
+Sitemap: https://bohemik.cz/sitemap.xml

@@ -171,3 +171,15 @@ a.card:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 18px 40p
 @media (prefers-reduced-motion: reduce) {
   .ilu-hop:hover, a:hover .ilu-hop { transform: none; }
 }
+
+/* Textové stránky (Ochrana osobních údajů) */
+.prose { max-width: 780px; font-size: 18px; line-height: 1.6; }
+.prose h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; margin: 56px 0 16px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { font-size: 20px; margin: 32px 0 10px; }
+.prose p, .prose ul { margin: 0 0 14px; }
+.prose ul { padding-left: 22px; }
+.prose li { margin-bottom: 6px; }
+.prose li::marker { color: var(--cervena); }
+.prose a { color: var(--cervena); text-decoration: underline; text-underline-offset: 3px; }
+.prose__date { margin-top: 48px !important; font-size: 15px; color: #777; }

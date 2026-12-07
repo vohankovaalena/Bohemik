@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kariéra | bohemik.</title>
-<meta name="description" content="Volná pracovní místa v Bohemiku: stavbyvedoucí, rozpočtář / přípravář zakázek, instalatér / topenář. Středočeský kraj, zázemí na Dobříši.">
+<meta name="description" content="Volná pracovní místa v Bohemiku: elektrikář / šéfmontér elektro, přípravářka staveb / rozpočtářka, stavbyvedoucí. Středočeský kraj, zázemí na Dobříši.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="../assets/base.css?v=2026-12-04-1">
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-04-1">
+<link rel="stylesheet" href="../assets/base.css?v=2026-12-07-1">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-07-1">
 <style>
   .page-head .btn { margin-top: 30px; }
   /* Širší sloupec s textem, ať je nadpis na desktopu na 3 řádky jako u Referencí */
@@ -24,15 +24,6 @@
   .job__meta span:first-child { background: var(--cervena); color: var(--bila); }
   .job h3 { font-size: clamp(28px, 3vw, 40px); }
   .job > div > p { margin-top: 12px; font-size: 18px; max-width: 760px; }
-  .job details { margin-top: 22px; border-top: 2px solid var(--bezova); }
-  .job summary { cursor: pointer; list-style: none; padding: 16px 0 0; font-weight: 700; color: var(--hneda); }
-  .job summary::-webkit-details-marker { display: none; }
-  .job summary::after { content: " ↓"; }
-  .job details[open] summary::after { content: " ↑"; }
-  .job__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top: 18px; }
-  .job__cols h4 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--hneda); margin-bottom: 10px; }
-  .job__cols li { position: relative; padding: 5px 0 5px 22px; font-size: 16px; line-height: 1.45; }
-  .job__cols li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 2px; background: var(--cervena); }
   .job__btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 
   /* Nenašli jste pozici */
@@ -47,7 +38,6 @@
     .job { grid-template-columns: 1fr; padding: 30px 26px; gap: 10px; }
     .job__ilu { place-items: start; }
     .job__ilu img { height: 150px; }
-    .job__cols { grid-template-columns: 1fr; }
     .open { padding: 40px 26px; }
   }
 </style>
@@ -55,7 +45,7 @@
 <body>
 
 <header class="header"><div class="wrap">
-  <a class="logo" href="../">bohemik.</a>
+  <a class="logo" href="../">bohemik<span class="logo__dot">.</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <nav class="nav" data-nav>
     <a href="../#o-nas">o nás</a>
@@ -81,90 +71,33 @@
   <div class="jobs__head"><h2 class="h2">volné pozice:</h2><p>Místo výkonu práce: Středočeský kraj, zázemí na Dobříši.</p></div>
   <div class="jobs">
 
+    <article class="job" id="elektrikar">
+      <div class="job__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/kabel.png" alt=""></div>
+      <div>
+        <div class="job__meta"><span>Nabídka práce</span><span>Středočeský kraj</span></div>
+        <h3>Elektrikář / šéfmontér elektro</h3>
+        <p>Do našeho týmu hledáme kolegu na pozici šéfmontér elektro, který bude součástí realizace elektroinstalací na našich projektech. Hledáme zkušeného člověka, který bude mít pod sebou tým. Požadujeme vyučení v oboru a odbornou způsobilost dle platné legislativy pro práci na elektrických zařízeních.</p>
+        <div class="job__btns"><a class="btn btn--dark" href="mailto:tereza.tousova@bohemik.cz?subject=Z%C3%A1jem%20o%20pozici%20Elektrik%C3%A1%C5%99%20/%20%C5%A1%C3%A9fmont%C3%A9r%20elektro">Poslat životopis →</a><a class="btn btn--line" href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a></div>
+      </div>
+    </article>
+
+    <article class="job" id="pripravarka">
+      <div class="job__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/kalkulacka.png" alt=""></div>
+      <div>
+        <div class="job__meta"><span>Nabídka práce</span><span>Středočeský kraj</span></div>
+        <h3>Přípravářka staveb / rozpočtářka</h3>
+        <p>Hledáme kolegyni, která bude důležitou součástí přípravy stavebních a technologických zakázek. Očekáváme SŠ nebo VŠ vzdělání stavebního směru, znalost stavební dokumentace a orientaci ve výkresech.</p>
+        <div class="job__btns"><a class="btn btn--dark" href="mailto:tereza.tousova@bohemik.cz?subject=Z%C3%A1jem%20o%20pozici%20P%C5%99%C3%ADprav%C3%A1%C5%99ka%20staveb%20/%20rozpo%C4%8Dt%C3%A1%C5%99ka">Poslat životopis →</a><a class="btn btn--line" href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a></div>
+      </div>
+    </article>
+
     <article class="job" id="stavbyvedouci">
       <div class="job__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/helma.png" alt=""></div>
       <div>
-        <div class="job__meta"><span>Nabídka práce</span><span>Středočeský kraj</span><span>Plný úvazek</span><span>Nástup ihned</span></div>
+        <div class="job__meta"><span>Nabídka práce</span><span>Středočeský kraj</span></div>
         <h3>Stavbyvedoucí</h3>
-        <p>Převezmete řízení a koordinaci stavebních projektů od zahájení až po předání díla. Budete hlídat technologické postupy, harmonogram a finanční plán stavby, komunikovat s investory i dodavateli a vést stavební dokumentaci.</p>
-        <details>
-          <summary>Co očekáváme a co nabízíme</summary>
-          <div class="job__cols">
-            <div><h4>Co od vás očekáváme</h4><ul>
-              <li>VŠ nebo SŠ vzdělání stavebního směru</li>
-              <li>Praxi na obdobné pozici alespoň 2 roky</li>
-              <li>Orientaci v projektové dokumentaci</li>
-              <li>Autorizaci IP00 nebo TP00 výhodou</li>
-              <li>Znalost AutoCAD a KROS výhodou</li>
-              <li>Řidičský průkaz skupiny B</li>
-            </ul></div>
-            <div><h4>Co nabízíme</h4><ul>
-              <li>Nerutinní práci v malém dynamickém kolektivu</li>
-              <li>Smlouvu na dobu neurčitou, plný úvazek</li>
-              <li>20 dní dovolené</li>
-              <li>Školení a podporu při přípravě na autorizaci</li>
-              <li>Služební auto, telefon a notebook</li>
-            </ul></div>
-          </div>
-        </details>
-        <div class="job__btns"><a class="btn btn--dark" href="mailto:tereza.tousova@bohemik.cz?subject=Z%C3%A1jem%20o%20pozici%20stavbyvedouc%C3%AD">Poslat životopis →</a><a class="btn btn--line" href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a></div>
-      </div>
-    </article>
-
-    <article class="job" id="rozpoctar">
-      <div class="job__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/kalkulacka.png" alt=""></div>
-      <div>
-        <div class="job__meta"><span>Nabídka práce</span><span>Středočeský kraj</span><span>Nástup ihned</span></div>
-        <h3>Rozpočtář / přípravář zakázek</h3>
-        <p>Budete připravovat a oceňovat investiční celky pozemních staveb a technicky i administrativně podporovat realizační tým: od podkladů pro objednávky přes tendrování materiálu a subdodávek po změnové listy.</p>
-        <details>
-          <summary>Co očekáváme a co nabízíme</summary>
-          <div class="job__cols">
-            <div><h4>Co od vás očekáváme</h4><ul>
-              <li>Technické vzdělání s maturitou</li>
-              <li>Praxi na obdobné pozici alespoň 5 let</li>
-              <li>Orientaci v technických výkresech</li>
-              <li>Uživatelskou znalost MS Office</li>
-              <li>Řidičský průkaz B (aktivní řidič)</li>
-              <li>Znalost AutoCAD výhodou, ne podmínkou</li>
-            </ul></div>
-            <div><h4>Co nabízíme</h4><ul>
-              <li>Příjemný mladý kolektiv v rostoucí stavební firmě</li>
-              <li>Nově vybudované administrativní zázemí na Dobříši</li>
-              <li>Další vzdělávání a školení</li>
-              <li>Notebook a telefon</li>
-            </ul></div>
-          </div>
-        </details>
-        <div class="job__btns"><a class="btn btn--dark" href="mailto:tereza.tousova@bohemik.cz?subject=Z%C3%A1jem%20o%20pozici%20rozpo%C4%8Dt%C3%A1%C5%99%20%2F%20p%C5%99%C3%ADprav%C3%A1%C5%99">Poslat životopis →</a><a class="btn btn--line" href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a></div>
-      </div>
-    </article>
-
-    <article class="job" id="instalater-topenar">
-      <div class="job__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/naradi.png" alt=""></div>
-      <div>
-        <div class="job__meta"><span>Nabídka práce</span><span>Středočeský kraj</span><span>Plný úvazek</span><span>Nástup ihned</span></div>
-        <h3>Instalatér / topenář</h3>
-        <p>Budete montovat, opravovat a udržovat vnitřní i venkovní rozvody vody, kanalizace, plynu a topení a kontrolovat jejich těsnost a funkčnost podle technické dokumentace.</p>
-        <details>
-          <summary>Co očekáváme a co nabízíme</summary>
-          <div class="job__cols">
-            <div><h4>Co od vás očekáváme</h4><ul>
-              <li>Vyučení, SŠ technického směru výhodou</li>
-              <li>Praxi na obdobné pozici alespoň 2 roky</li>
-              <li>Čtení technických výkresů a instalační dokumentace</li>
-              <li>Dodržování zásad BOZP</li>
-              <li>Řidičský průkaz skupiny B</li>
-            </ul></div>
-            <div><h4>Co nabízíme</h4><ul>
-              <li>Příjemné prostředí v mladém kolektivu</li>
-              <li>Smlouvu na dobu neurčitou, plný úvazek</li>
-              <li>20 dní dovolené</li>
-              <li>Školení a další rozvoj</li>
-            </ul></div>
-          </div>
-        </details>
-        <div class="job__btns"><a class="btn btn--dark" href="mailto:tereza.tousova@bohemik.cz?subject=Z%C3%A1jem%20o%20pozici%20instalat%C3%A9r%20%E2%80%93%20topen%C3%A1%C5%99">Poslat životopis →</a><a class="btn btn--line" href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a></div>
+        <p>Hledáme zkušeného stavbyvedoucího, který převezme odpovědnost za realizaci stavebních zakázek od převzetí staveniště až po úspěšné předání investorovi. Očekáváme SŠ/VŠ vzdělání stavebního směru a praxi na pozici stavbyvedoucího u pozemních staveb.</p>
+        <div class="job__btns"><a class="btn btn--dark" href="mailto:tereza.tousova@bohemik.cz?subject=Z%C3%A1jem%20o%20pozici%20Stavbyvedouc%C3%AD">Poslat životopis →</a><a class="btn btn--line" href="mailto:tereza.tousova@bohemik.cz">tereza.tousova@bohemik.cz</a></div>
       </div>
     </article>
 
@@ -186,7 +119,7 @@
 </div>
 <footer class="footer"><div class="wrap">
   <div class="footer__grid">
-    <div><a class="logo" href="../">bohemik.</a><p>Česká stavební firma z Dobříše. Generální dodávky veřejných zakázek a TZB.</p></div>
+    <div><a class="logo" href="../">bohemik<span class="logo__dot">.</span></a><p>Česká stavební firma z Dobříše. Generální dodávky veřejných zakázek a TZB.</p></div>
     <div><h4>Kancelář</h4>Pražská 636<br>263 01 Dobříš<br><a href="tel:+420326722707">+420 326 722 707</a><br><a href="mailto:info@bohemik.cz">info@bohemik.cz</a></div>
     <div><h4>Web</h4><a href="../#o-nas">o nás</a><br><a href="../reference/">reference</a><br><a href="./">kariéra</a><br><a href="../kontakt/">kontakt</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/bohemik.cz/">Instagram ↗</a><br><a href="https://www.facebook.com/Bohemikcz">Facebook ↗</a><br><a href="https://www.linkedin.com/company/bohemik">LinkedIn ↗</a></div>
@@ -194,11 +127,6 @@
   <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="../assets/site.js?v=2026-12-04-1"></script>
-<script>
-  // Odkaz z hlavní stránky na konkrétní pozici ji rovnou rozbalí
-  const job = location.hash && document.querySelector(`.job${location.hash} details`);
-  if (job) job.open = true;
-</script>
+<script src="../assets/site.js?v=2026-12-07-1"></script>
 </body>
 </html>

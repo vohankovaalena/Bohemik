@@ -36,6 +36,7 @@ h4, b, strong, .nav > a, .link, .btn, .eyebrow, .card .go, .sticker, .ref__info 
 .header { position: sticky; top: 0; z-index: 30; background: rgba(237, 235, 232, .94); backdrop-filter: blur(8px); }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; }
 .header .logo { font-size: clamp(38px, 4.4vw, 54px); }
+.logo__dot { margin-left: .09em; } /* mezera před tečkou v logu */
 .nav { display: flex; align-items: center; gap: 32px; }
 .nav > a { font-weight: 700; font-size: 19px; text-decoration: none; position: relative; }
 .nav > a:not(.btn):not(.ig)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 3px; background: var(--cervena); transition: right .25s; }

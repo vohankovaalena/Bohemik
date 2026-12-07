@@ -141,6 +141,14 @@ REFERENCE = [
          fotky=["zs-lezaku-hlinsko.jpg"]),
 ]
 
+
+# Pořadí na stránce Reference podle přání Bohemiku (nejdůležitější nahoře), ostatní za nimi.
+PORADI = ["trubin", "cnb", "homolka", "zs-komenskeho-slany", "planetarium", "letiste-praha", "ikem",
+          "thomayerova-g1", "thomayerova-g3", "vinohrady", "ntm", "rakovnik", "kolektory-praha",
+          "bazen-kralupy", "zimni-stadion-slany", "bazen-slany", "zs-lezaku-hlinsko"]
+assert sorted(PORADI) == sorted(x["slug"] for x in REFERENCE)
+REFERENCE.sort(key=lambda x: PORADI.index(x["slug"]))
+
 # Zdroje fotek: uvádějí se malým písmem pod fotkou na detailu a na konci přehledu.
 # U fotek z Wikimedia Commons licence vyžadují autora, licenci a odkaz.
 COMMONS = "Wikimedia Commons"
@@ -196,21 +204,13 @@ def postavicky(ref):
 PLURAL = lambda n, a, b, c: a if n == 1 else b if 1 < n < 5 else c
 
 
-def roky(obdobi):
-    """'05/2025-03/2026' -> '2025-2026', '06/2024-12/2024' -> '2024', 'od 10/2021' -> 'od 2021'."""
-    if obdobi.startswith("od "):
-        return "od " + obdobi[-4:]
-    od, do = [x.strip()[-4:] for x in obdobi.split("-")]
-    return od if od == do else f"{od}-{do}"
-
-
 def e(s):
     return escape(s, quote=True)
 
 
 def header(r):
     return f"""<header class="header"><div class="wrap">
-  <a class="logo" href="{r}">bohemik.</a>
+  <a class="logo" href="{r}">bohemik<span class="logo__dot">.</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <nav class="nav" data-nav>
     <a href="{r}#o-nas">o nás</a>
@@ -230,7 +230,7 @@ def footer(r):
 </div>
 <footer class="footer"><div class="wrap">
   <div class="footer__grid">
-    <div><a class="logo" href="{r}">bohemik.</a><p>Česká stavební firma z Dobříše. Generální dodávky veřejných zakázek a TZB.</p></div>
+    <div><a class="logo" href="{r}">bohemik<span class="logo__dot">.</span></a><p>Česká stavební firma z Dobříše. Generální dodávky veřejných zakázek a TZB.</p></div>
     <div><h4>Kancelář</h4>Pražská 636<br>263 01 Dobříš<br><a href="tel:+420326722707">+420 326 722 707</a><br><a href="mailto:info@bohemik.cz">info@bohemik.cz</a></div>
     <div><h4>Web</h4><a href="{r}#o-nas">o nás</a><br><a href="{r}reference/">reference</a><br><a href="{r}kariera/">kariéra</a><br><a href="{r}kontakt/">kontakt</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/bohemik.cz/">Instagram ↗</a><br><a href="https://www.facebook.com/Bohemikcz">Facebook ↗</a><br><a href="https://www.linkedin.com/company/bohemik">LinkedIn ↗</a></div>
@@ -238,7 +238,7 @@ def footer(r):
   <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="{r}assets/site.js?v=2026-12-04-1"></script>"""
+<script src="{r}assets/site.js?v=2026-12-07-1"></script>"""
 
 
 def page(r, title, desc, body, script=""):
@@ -250,8 +250,8 @@ def page(r, title, desc, body, script=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="{r}assets/base.css?v=2026-12-04-1">
-<link rel="stylesheet" href="{r}assets/site.css?v=2026-12-04-1">
+<link rel="stylesheet" href="{r}assets/base.css?v=2026-12-07-1">
+<link rel="stylesheet" href="{r}assets/site.css?v=2026-12-07-1">
 </head>
 <body>
 <!-- Vygenerováno skriptem scripts/reference.py, neupravujte ručně, změny dělejte v datech skriptu. -->
@@ -268,18 +268,16 @@ def page(r, title, desc, body, script=""):
 
 def nahled(ref, r):
     """Obrázek dlaždice: fotka, nebo zástupné postavičky."""
-    stitek = f'<span class="sticker">{DRUH[ref["druh"]][0]}</span>'
     if ref["fotky"]:
-        return f'<div class="ref__img"><img src="{r}assets/img/ref/{ref["fotky"][0]}" alt="" loading="lazy">{stitek}</div>'
+        return f'<div class="ref__img"><img src="{r}assets/img/ref/{ref["fotky"][0]}" alt="" loading="lazy"></div>'
     ilu = "".join(f'<img src="{r}assets/img/ilu/{i}.png" alt="">' for i in postavicky(ref))
-    return f'<div class="ref__img ref__img--ph">{ilu}{stitek}</div>'
+    return f'<div class="ref__img ref__img--ph">{ilu}</div>'
 
 
 def dlazdice(ref, r, odkaz):
     return f"""    <a class="ref ref--card" href="{odkaz}">
       {nahled(ref, r)}
       <h3>{e(ref['nazev'])}</h3>
-      <span class="ref__when">{roky(ref['obdobi'])}</span>
       <p class="ref__perex">{e(ref['perex'])}</p>
       <span class="ref__go" aria-hidden="true">→</span>
     </a>"""
@@ -319,13 +317,12 @@ def prehled():
 
 def detail(i, ref):
     r = "../../"
-    druh_stitek = DRUH[ref["druh"]][0]
     if ref["fotky"]:
         f = f'{r}assets/img/ref/{ref["fotky"][0]}'
-        foto = f"""<div class="detail__photo"><img class="detail__bg" src="{f}" alt=""><img class="detail__fg" src="{f}" alt="{e(ref['nazev'])}"><span class="sticker">{druh_stitek}</span></div>"""
+        foto = f"""<div class="detail__photo"><img class="detail__bg" src="{f}" alt=""><img class="detail__fg" src="{f}" alt="{e(ref['nazev'])}"></div>"""
     else:
         ilu = "".join(f'<img class="ilu-hop" src="{r}assets/img/ilu/{x}.png" alt="">' for x in postavicky(ref))
-        foto = f"""<div class="detail__photo detail__photo--ph"><div class="detail__ilu" aria-hidden="true">{ilu}</div><p>Fotografie stavby připravujeme.</p><span class="sticker">{druh_stitek}</span></div>"""
+        foto = f"""<div class="detail__photo detail__photo--ph"><div class="detail__ilu" aria-hidden="true">{ilu}</div><p>Fotografie stavby připravujeme.</p></div>"""
     popisek = ""
     if ref["fotky"] and zdroj_fotky(ref["fotky"][0]):
         popisek = f'<p class="credits">Foto: {zdroj_fotky(ref["fotky"][0])}</p>'

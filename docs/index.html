@@ -7,8 +7,8 @@
 <meta name="description" content="Jsme česká stavební firma. Realizujeme generální dodávky veřejných zakázek a TZB. Zajišťujeme servis VZT.">
 <!-- Draft: dokud web neběží na bohemik.cz, nechceme ho ve vyhledávačích. Při spuštění odstranit. -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="assets/base.css?v=2026-12-04-1">
-<link rel="stylesheet" href="assets/site.css?v=2026-12-04-1">
+<link rel="stylesheet" href="assets/base.css?v=2026-12-07-1">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-07-1">
 <style>
   /* Hlavní stránka – základ je návrh 7 (templates/varianta-7.html). */
 
@@ -19,8 +19,8 @@
   .hero__slide { position: absolute; inset: 0; }
   .hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero__stage::after { content: ""; position: absolute; inset: 0; background:
-      radial-gradient(ellipse 92% 105% at 0% 100%, rgba(237,235,232,.96) 0%, rgba(237,235,232,.9) 48%, rgba(237,235,232,.5) 70%, rgba(237,235,232,0) 92%),
-      linear-gradient(90deg, rgba(237,235,232,.3) 0%, rgba(237,235,232,.1) 40%, transparent 60%),
+      radial-gradient(ellipse 92% 105% at 0% 100%, rgba(237,235,232,.84) 0%, rgba(237,235,232,.74) 45%, rgba(237,235,232,.36) 70%, rgba(237,235,232,0) 92%),
+      linear-gradient(90deg, rgba(237,235,232,.2) 0%, rgba(237,235,232,.06) 40%, transparent 60%),
       linear-gradient(0deg, rgba(37,37,37,.4) 0%, transparent 28%); }
   .hero__text { position: absolute; z-index: 2; left: max(24px, calc((100% - 1200px) / 2)); bottom: 56px; width: min(760px, 100% - 48px); }
   .hero h1 { font-size: clamp(34px, 4.4vw, 66px); line-height: 1.06; text-shadow: 0 0 2px rgba(255,255,255,.55), 0 0 14px rgba(255,255,255,.7), 0 0 34px rgba(255,255,255,.45); } /* jemná bílá záře pro čitelnost na fotce */
@@ -83,7 +83,7 @@
 <body>
 
 <header class="header"><div class="wrap">
-  <a class="logo" href="./">bohemik.</a>
+  <a class="logo" href="./">bohemik<span class="logo__dot">.</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <nav class="nav" data-nav>
     <a href="#o-nas">o nás</a>
@@ -139,12 +139,12 @@
     <h2 class="h2">reference:</h2>
   </div>
   <div class="refs">
-    <a class="ref" href="reference/homolka/"><div class="ref__img"><img src="assets/img/ref/homolka.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>od 2021</small>Přestavby pracovišť včetně technologií</div></div><h3>Nemocnice Na Homolce</h3></a>
-    <a class="ref" href="reference/planetarium/"><div class="ref__img"><img src="assets/img/ref/planetarium.jpg" alt="" loading="lazy"><span class="sticker">TZB</span><div class="ref__info"><small>2025</small>Rekonstrukce VZT, klimatizace, vytápění a MaR</div></div><h3>Planetárium Praha</h3></a>
-    <a class="ref" href="reference/cnb/"><div class="ref__img"><img src="assets/img/ref/cnb.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>od 2020</small>Dochlazení budovy ústředí, výměna VZT, bezbariérový vstup</div></div><h3>ČNB Praha</h3></a>
-    <a class="ref" href="reference/trubin/"><div class="ref__img"><img src="assets/img/ref/trubin.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>2025-2026</small>Nový objekt pro dětské skupiny včetně zpevněných ploch a parkování</div></div><h3>Dětská skupina Trubín</h3></a>
-    <a class="ref" href="reference/ntm/"><div class="ref__img"><img src="assets/img/ref/ntm.jpg" alt="" loading="lazy"><span class="sticker">TZB</span><div class="ref__info"><small>2024</small>Doplnění chlazení do 2. a 3. patra budovy muzea</div></div><h3>Národní technické muzeum Praha</h3></a>
-    <a class="ref" href="reference/rakovnik/"><div class="ref__img"><img src="assets/img/ref/rakovnik.jpg" alt="" loading="lazy"><span class="sticker">Veřejné zakázky</span><div class="ref__info"><small>2022-2023</small>Rekonstrukce akutní péče</div></div><h3>Nemocnice Rakovník</h3></a>
+    <a class="ref" href="reference/homolka/"><div class="ref__img"><img src="assets/img/ref/homolka.jpg" alt="" loading="lazy"><div class="ref__info">Přestavby pracovišť včetně technologií</div></div><h3>Nemocnice Na Homolce</h3></a>
+    <a class="ref" href="reference/planetarium/"><div class="ref__img"><img src="assets/img/ref/planetarium.jpg" alt="" loading="lazy"><div class="ref__info">Rekonstrukce VZT, klimatizace, vytápění a MaR</div></div><h3>Planetárium Praha</h3></a>
+    <a class="ref" href="reference/cnb/"><div class="ref__img"><img src="assets/img/ref/cnb.jpg" alt="" loading="lazy"><div class="ref__info">Dochlazení budovy ústředí, výměna VZT, bezbariérový vstup</div></div><h3>ČNB Praha</h3></a>
+    <a class="ref" href="reference/trubin/"><div class="ref__img"><img src="assets/img/ref/trubin.jpg" alt="" loading="lazy"><div class="ref__info">Nový objekt pro dětské skupiny včetně zpevněných ploch a parkování</div></div><h3>Dětská skupina Trubín</h3></a>
+    <a class="ref" href="reference/ntm/"><div class="ref__img"><img src="assets/img/ref/ntm.jpg" alt="" loading="lazy"><div class="ref__info">Doplnění chlazení do 2. a 3. patra budovy muzea</div></div><h3>Národní technické muzeum Praha</h3></a>
+    <a class="ref" href="reference/rakovnik/"><div class="ref__img"><img src="assets/img/ref/rakovnik.jpg" alt="" loading="lazy"><div class="ref__info">Rekonstrukce akutní péče</div></div><h3>Nemocnice Rakovník</h3></a>
   </div>
   <p class="credits">Foto: Wikimedia Commons (Na Homolce, Planetárium, ČNB) · Toklick, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Budova_N%C3%A1rodn%C3%ADho_technick%C3%A9ho_muzea_na_Letn%C3%A9.jpg">Wikimedia Commons</a> (Národní technické muzeum) · Masarykova nemocnice Rakovník (Nemocnice Rakovník)</p>
   <div class="refs__more"><a class="btn btn--line" href="reference/">Všechny reference →</a></div>
@@ -156,9 +156,9 @@
       <h2 class="h2">Hledáme nové kolegy</h2>
       <p>Menší tým, pestrá práce na zajímavých stavbách a podpora v dalším růstu.</p>
       <ul>
+        <li><a href="kariera/#elektrikar">Elektrikář / šéfmontér elektro <span>Středočeský kraj →</span></a></li>
+        <li><a href="kariera/#pripravarka">Přípravářka staveb / rozpočtářka <span>Středočeský kraj →</span></a></li>
         <li><a href="kariera/#stavbyvedouci">Stavbyvedoucí <span>Středočeský kraj →</span></a></li>
-        <li><a href="kariera/#rozpoctar">Rozpočtář / přípravář zakázek <span>Středočeský kraj →</span></a></li>
-        <li><a href="kariera/#instalater-topenar">Instalatér / topenář <span>Středočeský kraj →</span></a></li>
       </ul>
       <a class="btn btn--dark" href="kariera/">Kariéra v Bohemiku</a>
     </div>
@@ -166,9 +166,9 @@
 </div></section>
 
 <section class="section cta" style="padding-top:0"><div class="wrap">
-  <h2 class="h2">Máte stavbu nebo zakázku TZB?</h2>
-  <p>Pošlete nám odkaz na zadávací dokumentaci nebo popište záměr. Ozveme se co nejdříve.</p>
-  <div class="cta__btns"><a class="btn btn--dark" href="kontakt/#poptavka">Poptat zakázku →</a><a class="btn btn--line" href="tel:+420326722707">+420 326 722 707</a></div>
+  <h2 class="h2">Máte projekt? Pojďme ho realizovat!</h2>
+  <p>Hledáte spolehlivého partnera pro stavební projekt nebo technologie TZB? Pošlete nám odkaz na zadávací dokumentaci nebo popište záměr. Ozveme se co nejdříve.</p>
+  <div class="cta__btns"><a class="btn btn--dark" href="kontakt/#poptavka">Poptat zakázku →</a></div>
 </div></section>
 
 <div class="parade" aria-hidden="true">
@@ -176,7 +176,7 @@
 </div>
 <footer class="footer"><div class="wrap">
   <div class="footer__grid">
-    <div><a class="logo" href="./">bohemik.</a><p>Česká stavební firma z Dobříše. Generální dodávky veřejných zakázek a TZB.</p></div>
+    <div><a class="logo" href="./">bohemik<span class="logo__dot">.</span></a><p>Česká stavební firma z Dobříše. Generální dodávky veřejných zakázek a TZB.</p></div>
     <div><h4>Kancelář</h4>Pražská 636<br>263 01 Dobříš<br><a href="tel:+420326722707">+420 326 722 707</a><br><a href="mailto:info@bohemik.cz">info@bohemik.cz</a></div>
     <div><h4>Web</h4><a href="#o-nas">o nás</a><br><a href="reference/">reference</a><br><a href="kariera/">kariéra</a><br><a href="kontakt/">kontakt</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/bohemik.cz/">Instagram ↗</a><br><a href="https://www.facebook.com/Bohemikcz">Facebook ↗</a><br><a href="https://www.linkedin.com/company/bohemik">LinkedIn ↗</a></div>
@@ -184,7 +184,7 @@
   <div class="footer__legal"><span>Bohemik s.r.o. · IČ 24265021 · DIČ CZ24265021</span><a href="#">Ochrana osobních údajů</a></div>
 </div></footer>
 
-<script src="assets/site.js?v=2026-12-04-1"></script>
+<script src="assets/site.js?v=2026-12-07-1"></script>
 <script>
   // Pás log: posouvá se sám, a když na něj uživatel sáhne (prst, touchpad, myš), zastaví se
   // a nechá se posouvat ručně. Pás obsahuje logo dvakrát, takže po půlce skočí na začátek bez viditelného skoku.

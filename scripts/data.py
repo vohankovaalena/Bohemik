@@ -10,7 +10,7 @@ KOREN = Path(__file__).resolve().parent.parent
 DOCS = KOREN / "docs"       # výstup, publikuje se na GitHub Pages
 SRC = KOREN / "src"         # obsah ručně psaných stránek
 
-SITE = "https://bohemik.cz/"   # ostrá adresa; canonical a sitemap míří sem, i když web zatím běží na GitHub Pages
+SITE = "https://www.bohemik.cz/"   # hlavní adresa (s www, stejně jako dřív na Wixu); canonical a sitemap míří sem
 VERZE = "2026-12-09-1"         # ?v= u CSS a JS; po změně stylů nebo skriptů zvýšit, ať prohlížeče nenačtou starou verzi
 
 FIRMA = {

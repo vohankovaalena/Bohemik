@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /templates/
 
-Sitemap: https://bohemik.cz/sitemap.xml
+Sitemap: https://www.bohemik.cz/sitemap.xml

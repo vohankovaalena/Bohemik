@@ -1,0 +1,61 @@
+<style>
+  .page-head .btn { margin-top: 30px; }
+  /* Širší sloupec s textem, ať je nadpis na desktopu na 3 řádky jako u Referencí */
+  @media (min-width: 961px) { .page-head .wrap { grid-template-columns: 1.7fr 1fr; } }
+
+  /* Pozice */
+  .jobs__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .jobs { display: grid; gap: 24px; }
+  .job { background: var(--bila); border-radius: 30px; padding: 40px 44px; display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: start; }
+  .job__ilu { display: grid; place-items: start center; }
+  .job__ilu img { height: 250px; width: auto; max-width: 100%; object-fit: contain; }
+  .job__meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .job__meta span { background: var(--bezova); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 600; }
+  .job__meta span:first-child { background: var(--cervena); color: var(--bila); }
+  .job h3 { font-size: clamp(28px, 3vw, 40px); }
+  .job > div > p { margin-top: 12px; font-size: 18px; max-width: 760px; }
+  .job__btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+  /* Nenašli jste pozici */
+  .open { background: var(--modra); border-radius: 30px; padding: 56px; }
+  .open p { margin-top: 16px; font-size: 19px; max-width: 560px; }
+  .open__who { margin-top: 26px; font-size: 17px; line-height: 1.5; }
+  .open__who b { display: block; font-size: 20px; }
+  .open__who a { font-weight: 700; text-decoration: none; }
+  .open__who a:hover { color: var(--hneda); }
+
+  @media (max-width: 960px) {
+    .job { grid-template-columns: 1fr; padding: 30px 26px; gap: 10px; }
+    .job__ilu { place-items: start; }
+    .job__ilu img { height: 150px; }
+    .open { padding: 40px 26px; }
+  }
+</style>
+
+<section class="page-head"><div class="wrap">
+  <div>
+    <span class="eyebrow">Kariéra</span>
+    <h1 class="h1">Hledáme parťáky <em>na velké i&nbsp;malé stavby.</em></h1>
+    <p class="lead">Rosteme a hledáme další lidi do týmu. Stavíme pro nemocnice, banky i města. V menším týmu, kde má každý své místo.</p>
+    <a class="btn btn--dark" href="#pozice">Volné pozice ↓</a>
+  </div>
+  <div class="page-head__ilu" aria-hidden="true"><img class="ilu-hop" src="../assets/img/ilu/helma.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/naradi.png" alt=""><img class="ilu-hop" src="../assets/img/ilu/vzt.png" alt=""></div>
+</div></section>
+
+<section class="section" id="pozice" style="padding-top:0"><div class="wrap">
+  <div class="jobs__head"><h2 class="h2">volné pozice:</h2><p>Místo výkonu práce: Středočeský kraj, zázemí na Dobříši.</p></div>
+  <div class="jobs">
+
+{{pozice_karty}}
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="open">
+    <div>
+      <h2 class="h2">Nenašli jste svou pozici?<br> <em>Přijďte na kávu.</em></h2>
+      <p>Lidí s kuráží si vážíme. Pokud se vám líbí, jak pracujeme, napište nám, s čím byste nám mohli pomoct. V Bohemiku se pořád něco děje.</p>
+      <div class="open__who"><b>{{kariera_jmeno}}</b><a href="mailto:{{kariera_email}}">{{kariera_email}}</a></div>
+    </div>
+  </div>
+</div></section>

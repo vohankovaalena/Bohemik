@@ -32,6 +32,11 @@ STRANKY = [
          popis=f"{FIRMA['nazev']}, {FIRMA['adresa']}. Tel. {FIRMA['telefon']}, {FIRMA['email']}. "
                "Poptávka stavby, veřejné zakázky nebo zakázky TZB.",
          data=lambda: [seo.kontaktni_stranka(), seo.drobky(("bohemik.", ""), ("Kontakt", "kontakt/"))]),
+    # Chybová stránka: GitHub Pages ji ukáže na každé neexistující adrese, proto má odkazy od kořene ("/")
+    dict(zdroj="404", cesta="404.html", r="/", index=False,
+         titulek="Stránka nenalezena | bohemik.",
+         popis="Tahle stránka na webu Bohemik neexistuje.",
+         data=lambda: []),
     dict(zdroj="ochrana-osobnich-udaju", cesta="ochrana-osobnich-udaju/",
          titulek="Ochrana osobních údajů | bohemik.",
          popis="Jak Bohemik s.r.o. zpracovává osobní údaje z poptávek, e-mailů a životopisů a jaká máte práva.",
@@ -95,7 +100,7 @@ def rozloz(text):
 
 def rucni(s):
     styl, obsah, skript = rozloz(vypln((SRC / f"{s['zdroj']}.html").read_text(encoding="utf-8"), s["zdroj"]))
-    nastaveni = {k: v for k, v in s.items() if k in ("aktivni", "tmava_paticka")}
+    nastaveni = {k: v for k, v in s.items() if k in ("aktivni", "tmava_paticka", "r", "index")}
     return s["cesta"], stranka(s["cesta"], s["titulek"], s["popis"], obsah, styl=styl, skript=skript,
                                data=s["data"](), poznamka=f"Vygenerováno skriptem scripts/build.py ze src/{s['zdroj']}.html, "
                                                                 "neupravujte ručně.", **nastaveni)
@@ -104,10 +109,10 @@ def rucni(s):
 def main():
     vystup = [rucni(s) for s in STRANKY] + list(reference.stranky())
     for cesta, html in vystup:
-        soubor = DOCS / cesta / "index.html"
+        soubor = DOCS / cesta if cesta.endswith(".html") else DOCS / cesta / "index.html"
         soubor.parent.mkdir(parents=True, exist_ok=True)
         soubor.write_text(html, encoding="utf-8")
-    seo.sitemap(cesta for cesta, _ in vystup)
+    seo.sitemap(cesta for cesta, _ in vystup if not cesta.endswith(".html"))
     seo.llms(reference.REFERENCE)
     print(f"Hotovo: {len(vystup)} stránek, sitemap.xml, robots.txt a llms.txt v {DOCS}")
 

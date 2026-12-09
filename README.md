@@ -61,11 +61,10 @@ Web se nasazuje automaticky při každém pushi do `main` workflowem `.github/wo
 
 ## Před spuštěním na bohemik.cz
 
-- Smazat `<meta name="robots" content="noindex, nofollow">` (je ve funkci `head()` v `scripts/seo.py`) a spustit `python3 scripts/build.py`. Pak v Google Search Console a Bing Webmaster Tools přidat web a odeslat `https://bohemik.cz/sitemap.xml`. Profil firmy v Google (Firemní profil) a na Mapy.com sjednotit s adresou a telefonem na webu.
+- Spuštěno 9. 12. 2026: DNS ve Wixu (A na GitHub Pages, `www` CNAME na `vohankovaalena.github.io`), pošta Microsoft 365 zůstala beze změny. `noindex` je zrušený (má ho jen stránka 404). Zbývá: Google Search Console a Bing Webmaster Tools, odeslat `https://bohemik.cz/sitemap.xml`; profil firmy v Google a na Mapy.com sjednotit s webem. DNS i pošta závisí na Wix účtu, ten nerušit.
 - Web3Forms: klíč je doplněný, poptávky se odesílají přes `fetch` bez opuštění stránky. Po nasazení poslat testovací poptávku a ověřit, že dorazí.
 - Ochrana osobních údajů (`docs/ochrana-osobnich-udaju/`): nechat klienta potvrdit doby uchování (poptávky 3 roky, životopisy 6 měsíců, se souhlasem 2 roky), seznam zpracovatelů (e-mail, účetní) a zda je Pražská 636 i sídlo firmy. Ideálně nechat zkontrolovat právníkem.
 - Fotky referencí: Fotka Kolektorů Praha má jen 275 × 183 px (na detailu je rozmazaná), potřeba větší. Neznámý autor: Trubín (vypadá jako fotobanka, ověřit licenci), ZŠ Ležáků Hlinsko, ZŠ Komenského Slaný, Kolektory Praha. Fotky ČNB, Homolka a Planetárium jsou podle starého webu z Wikimedia Commons, ale konkrétní soubor a autora se nepodařilo dohledat. Zdroje fotek se zapisují do `FOTO` v `scripts/reference.py` a zobrazují se malým písmem dole na detailu zakázky.
 - Na homepage doplnit další 3 reference (pošle klient).
 - Ověřit popisek fotky v hero („Naše zázemí na Dobříši“) a aktuálnost pozic a kontaktů na stránkách Kariéra a Kontakt.
 - Logo a ilustrace jako SVG, fotky v plném rozlišení.
-- Vlastní doména: soubor `docs/CNAME` a DNS záznamy.

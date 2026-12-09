@@ -87,9 +87,11 @@ def e(s):
     return escape(s, quote=True)
 
 
-def head(cesta, titulek, popis, r, obrazek=None, typ="website", data=()):
-    """HTML do <head>. cesta je adresa stránky od kořene webu, r relativní cesta ke kořeni ("../")."""
+def head(cesta, titulek, popis, r, obrazek=None, typ="website", data=(), index=True):
+    """HTML do <head>. cesta je adresa stránky od kořene webu, r cesta ke kořeni ("../").
+    index=False: stránka nemá být ve vyhledávačích (např. 404), dostane noindex a nemá canonical."""
     url = SITE + cesta
+    indexace = f'<link rel="canonical" href="{url}">' if index else '<meta name="robots" content="noindex">'
     obrazek = obrazek or OG
     rozmery = '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' \
         if obrazek == OG else ""
@@ -100,9 +102,7 @@ def head(cesta, titulek, popis, r, obrazek=None, typ="website", data=()):
             json.dumps(graf, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</script>"
     return f"""<title>{e(titulek)}</title>
 <meta name="description" content="{e(popis)}">
-<!-- Draft: dokud web neběží na bohemik.cz, nechceme ho ve vyhledávačích. Při spuštění smazat (ve scripts/seo.py). -->
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="{url}">
+{indexace}
 <link rel="icon" href="{r}assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#da291c">

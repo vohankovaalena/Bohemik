@@ -65,9 +65,11 @@ def paticka(r, tmava=False):
 
 
 def stranka(cesta, titulek, popis, obsah, *, styl="", skript="", aktivni=None, tmava_paticka=False,
-            obrazek=None, typ="website", data=(), poznamka=""):
-    """Celé HTML stránky. cesta je adresa od kořene webu ("" = hlavní stránka, "kontakt/", ...)."""
-    r = koren(cesta)
+            obrazek=None, typ="website", data=(), poznamka="", r=None, index=True):
+    """Celé HTML stránky. cesta je adresa od kořene webu ("" = hlavní stránka, "kontakt/", ...).
+    r: cesta ke kořeni webu, výchozí je relativní ("../"). Stránka 404 dostane "/", protože ji GitHub
+    zobrazí na libovolné adrese. index=False: stránka se nemá dostat do vyhledávačů."""
+    r = koren(cesta) if r is None else r
     styl = f"\n<style>{styl}</style>" if styl else ""
     poznamka = f"\n<!-- {poznamka} -->" if poznamka else ""
     return f"""<!doctype html>
@@ -75,7 +77,7 @@ def stranka(cesta, titulek, popis, obsah, *, styl="", skript="", aktivni=None, t
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{seo.head(cesta, titulek, popis, r, obrazek, typ, data)}
+{seo.head(cesta, titulek, popis, r, obrazek, typ, data, index)}
 <link rel="stylesheet" href="{r}assets/base.css?v={VERZE}">
 <link rel="stylesheet" href="{r}assets/site.css?v={VERZE}">{styl}
 </head>

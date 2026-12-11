@@ -166,7 +166,10 @@ FOTO = {
     "cnb.jpg": dict(zdroj=COMMONS),
     "homolka.jpg": dict(zdroj=COMMONS),
     "planetarium.jpg": dict(zdroj=COMMONS),
-    # Autor zatím neznámý: trubin.jpg, zs-lezaku-hlinsko.jpg, zs-komenskeho-slany.jpg, kolektory-praha.jpg
+    # Autor zatím neznámý: trubin.jpg, zs-lezaku-hlinsko.jpg, zs-komenskeho-slany.jpg
+    # Kudy z nudy fotografa neuvádí, proto jen zdroj s odkazem.
+    "kolektory-praha.jpg": dict(zdroj="Kudy z nudy",
+                                url="https://www.kudyznudy.cz/aktivity/kolektory-praha-a-s-vstupte-do-prazskeho-podzem"),
     "rakovnik.jpg": dict(autor="Masarykova nemocnice Rakovník"),
     "vinohrady.jpg": dict(autor="NANOPROGRESS, z.s."),
     "zimni-stadion-slany.jpg": dict(autor="Víceúčelová sportovní hala Slaný, spol. s r.o."),
